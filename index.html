@@ -30,7 +30,7 @@
 
   /* nav */
   nav { position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(30,14,6,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); padding:calc(10px + env(safe-area-inset-top,0px)) 20px 10px; }
-  nav .in { max-width:1080px; margin:0 auto; display:flex; align-items:flex-start; gap:18px; }
+  nav .in { max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:18px; }
   nav img { height:34px; width:auto; }
   nav .links { display:flex; gap:20px; margin-left:auto; }
   nav .links a { color:#f3e3b0; text-decoration:none; font-size:14px; font-weight:500; }
@@ -50,7 +50,7 @@
   .btn.big { padding:15px 30px; font-size:16px; }
 
   /* hero */
-  .hero { position:relative; min-height:100svh; padding:110px 0 70px; display:flex; align-items:center; text-align:center; overflow:hidden;
+  .hero { position:relative; min-height:100svh; padding:110px 0 70px; display:flex; align-items:flex-start; text-align:center; overflow:hidden;
     background:linear-gradient(180deg,#f3e63f 0%,#fff7b8 30%,#f0dba0 52%,#a2622f 76%,#2e1509 100%); }
   .rays { position:absolute; left:50%; top:30%; width:220vmax; height:220vmax; transform:translate(-50%,-50%); animation:spin 90s linear infinite; pointer-events:none;
     background:repeating-conic-gradient(rgba(255,255,255,.6) 0 2.5deg, transparent 2.5deg 11deg);
