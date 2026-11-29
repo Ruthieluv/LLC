@@ -288,7 +288,7 @@
   <div class="wrap">
     <p class="eyebrow rv">Ministering</p>
     <h2 class="rv">Our Ministers</h2>
-    <p class="lead rv">Meet the ministers.</p>
+    <p class="lead rv" id="minLead"></p>Meet the ministers.</p>
     <div class="mins rv" id="mins"></div>
   </div>
 </section>
@@ -363,6 +363,7 @@
   const MERCH_URL = "merch.html";      // the merch customizer page
   const WHATSAPP = "2348081761238";   // contact number, country code first
   const GROUP_LINK = "https://chat.whatsapp.com/EWDi56lze4P81G3hB9HKDm";   // WhatsApp group invite, shown after someone registers
+  const MINISTERS_REVEAL = "2026-12-01T18:00:00+01:00";   // profiles stay hidden until this time (Abuja time)
   const MINISTERS = [                // add people here: { name:"", role:"", img:"photo-url-or-path" }
   { name:"Whizz Pass", role:"Spoken-Word Artist", img:"lemuel.jpg", bio:"Whizz Pass is a spoken word artist and creative with a deep passion for visual communication, filmmaking, and storytelling. His art explores faith, life, identity, purpose, and the human experience, weaving emotion and depth into thought-provoking words that stir hearts, challenge perspectives, and inspire people to see life beyond the ordinary." },
   { name:"Daniel Paul", role:"Worship Minister", img:"daniel.jpg", bio:"Daniel Paul is a minister of the gospel with a deep love for God, music, and people. A Worship Leader, Music Director, and Project Manager, he combines music, leadership, and creative expression to communicate Christ's message, helping young people understand who they are in Christ and inspiring others to fulfil their God-given potential." },
@@ -401,7 +402,10 @@
 
   // ministers (placeholders until filled)
   const silhouette = '<svg viewBox="0 0 24 24" fill="#d4af37"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.7-4.6 4.2-7 8.5-7s7.8 2.4 8.5 7z"/></svg>';
-  const mins = $("mins"), list = MINISTERS.length ? MINISTERS : Array.from({length:6}, () => ({name:"To be announced", role:"Minister", img:""}));
+  const revealed = !MINISTERS_REVEAL || Date.now() >= new Date(MINISTERS_REVEAL).getTime();
+  $("minLead").textContent = revealed ? "Meet the ministers who will be with us on the night." : "Our ministers will be revealed on 1st December at 6:00 PM.";
+  if (!revealed) { const wait = new Date(MINISTERS_REVEAL).getTime() - Date.now(); if (wait < 2147483000) setTimeout(() => location.reload(), wait + 1000); }
+  const mins = $("mins"), list = (MINISTERS.length && revealed) ? MINISTERS : Array.from({length:6}, () => ({name:"To be announced", role:"Minister", img:"", bio:"To be revealed on 1st December at 6:00 PM."}));
   list.forEach(m => {
     const c = document.createElement("button"); c.type = "button"; c.className = "min"; c.setAttribute("aria-pressed", "false");
     c.innerHTML = `<div class="in"><div class="face front"><div class="ph">${m.img ? `<img src="${m.img}" alt="${m.name}" loading="lazy">` : silhouette}</div><div class="tx"><h3></h3><p></p><small>Tap to read bio</small></div></div><div class="face back"><h4></h4><p class="bio"></p></div></div>`;
