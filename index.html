@@ -403,9 +403,9 @@
   // ministers (placeholders until filled)
   const silhouette = '<svg viewBox="0 0 24 24" fill="#d4af37"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.7-4.6 4.2-7 8.5-7s7.8 2.4 8.5 7z"/></svg>';
   const revealed = !MINISTERS_REVEAL || Date.now() >= new Date(MINISTERS_REVEAL).getTime();
-  $("minLead").textContent = revealed ? "Meet the ministers who will be with us on the night." : "Our ministers will be revealed on 1st December at 6:00 PM.";
+  $("minLead").textContent = revealed ? "Meet the ministers." : "Our ministers will be revealed on 1st December at 7:00 AM.";
   if (!revealed) { const wait = new Date(MINISTERS_REVEAL).getTime() - Date.now(); if (wait < 2147483000) setTimeout(() => location.reload(), wait + 1000); }
-  const mins = $("mins"), list = (MINISTERS.length && revealed) ? MINISTERS : Array.from({length:4}, () => ({name:"To be announced", role:"Minister", img:"", bio:"To be revealed on 1st December at 6:00 PM."}));
+  const mins = $("mins"), list = (MINISTERS.length && revealed) ? MINISTERS : Array.from({length:4}, () => ({name:"To be announced", role:"Minister", img:"", bio:"To be revealed on 1st December at 7:00 AM."}));
   list.forEach(m => {
     const c = document.createElement("button"); c.type = "button"; c.className = "min"; c.setAttribute("aria-pressed", "false");
     c.innerHTML = `<div class="in"><div class="face front"><div class="ph">${m.img ? `<img src="${m.img}" alt="${m.name}" loading="lazy">` : silhouette}</div><div class="tx"><h3></h3><p></p><small>Tap to read bio</small></div></div><div class="face back"><h4></h4><p class="bio"></p></div></div>`;
